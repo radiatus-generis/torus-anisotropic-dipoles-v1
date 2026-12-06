@@ -1,0 +1,45 @@
+{
+  "suite": "torus-anisotropic-dipoles-v1",
+  "instances": [
+    {
+      "id": "easy_n24_ar25_tilt0",
+      "N": 24,
+      "R": 2.5,
+      "r": 1.0,
+      "eta": 0.0,
+      "min_dist": 0.15,
+      "lambda_rep": 0.0,
+      "tol": 1e-7
+    },
+    {
+      "id": "med_n32_ar20_tilt0",
+      "N": 32,
+      "R": 2.0,
+      "r": 1.0,
+      "eta": 0.0,
+      "min_dist": 0.12,
+      "lambda_rep": 0.0,
+      "tol": 1e-7
+    },
+    {
+      "id": "med_n48_ar18_tilt025",
+      "N": 48,
+      "R": 1.8,
+      "r": 1.0,
+      "eta": 0.25,
+      "min_dist": 0.10,
+      "lambda_rep": 1e-4,
+      "tol": 1e-7
+    },
+    {
+      "id": "hard_n64_ar15_tilt04",
+      "N": 64,
+      "R": 1.5,
+      "r": 1.0,
+      "eta": 0.40,
+      "min_dist": 0.08,
+      "lambda_rep": 1e-4,
+      "tol": 1e-7
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "problem_id": "torus-anisotropic-dipoles-v1",
+  "title": "Anisotropic Dipolar Packing on a Torus",
+  "objective": "minimize",
+  "constraints": {
+    "surface_tol": 1e-7,
+    "norm_tol": 1e-7,
+    "tilt_tol": 1e-7,
+    "separation_tol": 1e-7
+  },
+  "scoring": {
+    "invalid_penalty": 1e9,
+    "improvement_over_baseline_weight": 1.0,
+    "separation_margin_bonus_weight": 0.1
+  },
+  "milestones": {
+    "L1_baseline_feasible": "All instances satisfy geometric and separation tolerances (valid_count == total_count).",
+    "L2_strict_challenge": "All instances valid under strict min_dist=0.08 on hard_n64_ar15_tilt04 with energy beating baseline."
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "problem_id": "torus-anisotropic-dipoles-v1",
+  "valid_count": 3,
+  "total_count": 4,
+  "all_valid": false,
+  "total_valid_energy": -5678.084521151901,
+  "instances": {
+    "easy_n24_ar25_tilt0": {
+      "valid": true,
+      "energy": -1158.5730309606447,
+      "min_dist": 0.15000824107850141,
+      "max_constraint_err": 2.7755575615628914e-16,
+      "diagnostics": {
+        "surface_err_max": 2.220446049250313e-16,
+        "dipole_norm_err_max": 2.220446049250313e-16,
+        "tilt_err_max": 2.7755575615628914e-16,
+        "sep_violation": 0.0,
+        "outer_toroidal_order": 0.7720070157183306,
+        "inner_toroidal_order": 0.4878663957744614
+      }
+    },
+    "med_n32_ar20_tilt0": {
+      "valid": true,
+      "energy": -825.4994190522295,
+      "min_dist": 0.12156633201664109,
+      "max_constraint_err": 4.996003610813204e-16,
+      "diagnostics": {
+        "surface_err_max": 2.220446049250313e-16,
+        "dipole_norm_err_max": 2.220446049250313e-16,
+        "tilt_err_max": 4.996003610813204e-16,
+        "sep_violation": 0.0,
+        "outer_toroidal_order": 0.47065598226822275,
+        "inner_toroidal_order": 0.5539475581926372
+      }
+    },
+    "med_n48_ar18_tilt025": {
+      "valid": true,
+      "energy": -3694.0120711390264,
+      "min_dist": 0.10002465107543954,
+      "max_constraint_err": 6.661338147750939e-16,
+      "diagnostics": {
+        "surface_err_max": 6.661338147750939e-16,
+        "dipole_norm_err_max": 2.220446049250313e-16,
+        "tilt_err_max": 4.440892098500626e-16,
+        "sep_violation": 0.0,
+        "outer_toroidal_order": 0.4223394398670472,
+        "inner_toroidal_order": 0.4291451707505371
+      }
+    },
+    "hard_n64_ar15_tilt04": {
+      "valid": false,
+      "energy": -5473.055968281918,
+      "min_dist": 0.07632859031405272,
+      "max_constraint_err": 0.0036714096859472856,
+      "diagnostics": {
+        "surface_err_max": 2.220446049250313e-16,
+        "dipole_norm_err_max": 1.1102230246251565e-16,
+        "tilt_err_max": 3.885780586188048e-16,
+        "sep_violation": 0.0036714096859472856,
+        "outer_toroidal_order": 0.4442269758330554,
+        "inner_toroidal_order": 0.45249168322097444
+      }
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "verification": {
+    "suite": "torus-anisotropic-dipoles-v1",
+    "valid_count": 4,
+    "total_count": 4,
+    "all_valid": true,
+    "instances": {
+      "easy_n24_ar25_tilt0": {
+        "valid": true,
+        "energy": -1158.5730309606447,
+        "min_dist": 0.15000824107850141,
+        "max_constraint_err": 2.7755575615628914e-16,
+        "diagnostics": {
+          "surface_err_max": 2.220446049250313e-16,
+          "dipole_norm_err_max": 2.220446049250313e-16,
+          "tilt_err_max": 2.7755575615628914e-16,
+          "sep_violation": 0.0,
+          "outer_toroidal_order": 0.7720070157183306,
+          "inner_toroidal_order": 0.4878663957744614
+        }
+      },
+      "med_n32_ar20_tilt0": {
+        "valid": true,
+        "energy": -825.4994190522295,
+        "min_dist": 0.12156633201664109,
+        "max_constraint_err": 4.996003610813204e-16,
+        "diagnostics": {
+          "surface_err_max": 2.220446049250313e-16,
+          "dipole_norm_err_max": 2.220446049250313e-16,
+          "tilt_err_max": 4.996003610813204e-16,
+          "sep_violation": 0.0,
+          "outer_toroidal_order": 0.47065598226822275,
+          "inner_toroidal_order": 0.5539475581926372
+        }
+      },
+      "med_n48_ar18_tilt025": {
+        "valid": true,
+        "energy": -3694.0120711390264,
+        "min_dist": 0.10002465107543954,
+        "max_constraint_err": 6.661338147750939e-16,
+        "diagnostics": {
+          "surface_err_max": 6.661338147750939e-16,
+          "dipole_norm_err_max": 2.220446049250313e-16,
+          "tilt_err_max": 4.440892098500626e-16,
+          "sep_violation": 0.0,
+          "outer_toroidal_order": 0.4223394398670472,
+          "inner_toroidal_order": 0.4291451707505371
+        }
+      },
+      "hard_n64_ar15_tilt04": {
+        "valid": true,
+        "energy": -5473.055968281918,
+        "min_dist": 0.07632859031405272,
+        "max_constraint_err": 3.885780586188048e-16,
+        "diagnostics": {
+          "surface_err_max": 2.220446049250313e-16,
+          "dipole_norm_err_max": 1.1102230246251565e-16,
+          "tilt_err_max": 3.885780586188048e-16,
+          "sep_violation": 0.0,
+          "outer_toroidal_order": 0.4442269758330554,
+          "inner_toroidal_order": 0.45249168322097444
+        }
+      }
+    }
+  },
+  "solver_stats": {
+    "easy_n24_ar25_tilt0": {
+      "best_penalized_obj": -1158.5730309606447,
+      "median_seed_obj": -885.8387164073483,
+      "wall_time_sec": 74.5479
+    },
+    "med_n32_ar20_tilt0": {
+      "best_penalized_obj": -839.2059419571492,
+      "median_seed_obj": -702.0633901326303,
+      "wall_time_sec": 75.1695
+    },
+    "med_n48_ar18_tilt025": {
+      "best_penalized_obj": -3694.0120711390264,
+      "median_seed_obj": -3297.3102275512483,
+      "wall_time_sec": 174.6055
+    },
+    "hard_n64_ar15_tilt04": {
+      "best_penalized_obj": -5473.055968281918,
+      "median_seed_obj": -6065.81531474368,
+      "wall_time_sec": 281.471
+    }
+  }
+}
