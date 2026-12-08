@@ -1,9 +1,9 @@
 {
   "verification": {
     "suite": "torus-anisotropic-dipoles-v1",
-    "valid_count": 4,
+    "valid_count": 3,
     "total_count": 4,
-    "all_valid": true,
+    "all_valid": false,
     "instances": {
       "easy_n24_ar25_tilt0": {
         "valid": true,
@@ -48,17 +48,17 @@
         }
       },
       "hard_n64_ar15_tilt04": {
-        "valid": true,
-        "energy": -5473.055968281918,
-        "min_dist": 0.07632859031405272,
-        "max_constraint_err": 3.885780586188048e-16,
+        "valid": false,
+        "energy": -5773.809932507478,
+        "min_dist": 0.07935229729016466,
+        "max_constraint_err": 0.0006477027098353433,
         "diagnostics": {
-          "surface_err_max": 2.220446049250313e-16,
-          "dipole_norm_err_max": 1.1102230246251565e-16,
-          "tilt_err_max": 3.885780586188048e-16,
-          "sep_violation": 0.0,
-          "outer_toroidal_order": 0.4442269758330554,
-          "inner_toroidal_order": 0.45249168322097444
+          "surface_err_max": 5.551115123125783e-16,
+          "dipole_norm_err_max": 2.220446049250313e-16,
+          "tilt_err_max": 3.3306690738754696e-16,
+          "sep_violation": 0.0006477027098353433,
+          "outer_toroidal_order": 0.39412647068258866,
+          "inner_toroidal_order": 0.4431655155137602
         }
       }
     }
@@ -67,22 +67,22 @@
     "easy_n24_ar25_tilt0": {
       "best_penalized_obj": -1158.5730309606447,
       "median_seed_obj": -885.8387164073483,
-      "wall_time_sec": 74.5479
+      "wall_time_sec": 36.6803
     },
     "med_n32_ar20_tilt0": {
       "best_penalized_obj": -839.2059419571492,
       "median_seed_obj": -702.0633901326303,
-      "wall_time_sec": 75.1695
+      "wall_time_sec": 36.9132
     },
     "med_n48_ar18_tilt025": {
       "best_penalized_obj": -3694.0120711390264,
       "median_seed_obj": -3297.3102275512483,
-      "wall_time_sec": 174.6055
+      "wall_time_sec": 120.7628
     },
     "hard_n64_ar15_tilt04": {
-      "best_penalized_obj": -5473.055968281918,
-      "median_seed_obj": -6065.81531474368,
-      "wall_time_sec": 281.471
+      "best_penalized_obj": -5731.858052474655,
+      "median_seed_obj": -5059.804887387809,
+      "wall_time_sec": 331.7478
     }
   }
 }

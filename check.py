@@ -61,12 +61,22 @@ def verify_instance(inst: dict, sol: dict) -> dict:
     min_dist_req = float(inst.get("min_dist", 0.0))
     lambda_rep = float(inst.get("lambda_rep", 0.0))
 
-    pts = np.asarray(sol["positions"], dtype=np.float64)
-    dipoles = np.asarray(sol["dipoles"], dtype=np.float64)
+    if not isinstance(sol, dict) or "positions" not in sol or "dipoles" not in sol:
+        return {"valid": False, "reason": "solution must be an object with 'positions' and 'dipoles'"}
+
+    try:
+        pts = np.asarray(sol["positions"], dtype=np.float64)
+        dipoles = np.asarray(sol["dipoles"], dtype=np.float64)
+    except (TypeError, ValueError) as exc:
+        return {"valid": False, "reason": f"invalid array data: {exc}"}
+
     N = int(inst["N"])
 
     if pts.shape != (N, 3) or dipoles.shape != (N, 3):
         return {"valid": False, "reason": f"expected shape ({N}, 3), got {pts.shape} and {dipoles.shape}"}
+
+    if not (np.all(np.isfinite(pts)) and np.all(np.isfinite(dipoles))):
+        return {"valid": False, "reason": "non-finite values in positions or dipoles"}
 
     surf_err = float(np.max(torus_surface_residual(pts, R, r)))
     norm_err = float(np.max(np.abs(np.linalg.norm(dipoles, axis=1) - 1.0)))
@@ -76,9 +86,10 @@ def verify_instance(inst: dict, sol: dict) -> dict:
 
     energy, min_dist = dipolar_energy(pts, dipoles, lambda_rep)
     sep_violation = max(0.0, min_dist_req - min_dist)
-    max_constraint_err = max(surf_err, norm_err, tilt_err, sep_violation)
+    errs = [surf_err, norm_err, tilt_err, sep_violation]
+    max_constraint_err = float("nan") if any(math.isnan(e) for e in errs) else max(errs)
 
-    valid = math.isfinite(energy) and max_constraint_err <= tol
+    valid = math.isfinite(energy) and math.isfinite(max_constraint_err) and max_constraint_err <= tol
 
     outer_mask = cos_p > 0
     inner_mask = cos_p < 0
@@ -86,14 +97,14 @@ def verify_instance(inst: dict, sol: dict) -> dict:
 
     return {
         "valid": valid,
-        "energy": energy,
-        "min_dist": min_dist,
-        "max_constraint_err": max_constraint_err,
+        "energy": energy if math.isfinite(energy) else None,
+        "min_dist": min_dist if math.isfinite(min_dist) else None,
+        "max_constraint_err": max_constraint_err if math.isfinite(max_constraint_err) else None,
         "diagnostics": {
-            "surface_err_max": surf_err,
-            "dipole_norm_err_max": norm_err,
-            "tilt_err_max": tilt_err,
-            "sep_violation": sep_violation,
+            "surface_err_max": surf_err if math.isfinite(surf_err) else None,
+            "dipole_norm_err_max": norm_err if math.isfinite(norm_err) else None,
+            "tilt_err_max": tilt_err if math.isfinite(tilt_err) else None,
+            "sep_violation": sep_violation if math.isfinite(sep_violation) else None,
             "outer_toroidal_order": float(np.mean(toroidal_sq[outer_mask])) if np.any(outer_mask) else None,
             "inner_toroidal_order": float(np.mean(toroidal_sq[inner_mask])) if np.any(inner_mask) else None,
         },
@@ -106,7 +117,9 @@ def verify_suite(instances_path: str, submission_path: str) -> dict:
     with open(submission_path, "r", encoding="utf-8") as f:
         sub = json.load(f)
 
-    sols = sub.get("solutions", {})
+    sols = sub.get("solutions", {}) if isinstance(sub, dict) else {}
+    if not isinstance(sols, dict):
+        sols = {}
     per_instance = {}
     valid_count = 0
 
@@ -134,4 +147,6 @@ if __name__ == "__main__":
     if len(sys.argv) != 3:
         print("Usage: python3 check.py <instances.json> <submission.json>")
         sys.exit(1)
-    print(json.dumps(verify_suite(sys.argv[1], sys.argv[2]), indent=2))
+    report = verify_suite(sys.argv[1], sys.argv[2])
+    print(json.dumps(report, indent=2, allow_nan=False))
+    sys.exit(0 if report["all_valid"] else 1)

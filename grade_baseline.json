@@ -49,16 +49,16 @@
     },
     "hard_n64_ar15_tilt04": {
       "valid": false,
-      "energy": -5473.055968281918,
-      "min_dist": 0.07632859031405272,
-      "max_constraint_err": 0.0036714096859472856,
+      "energy": -5773.809932507478,
+      "min_dist": 0.07935229729016466,
+      "max_constraint_err": 0.0006477027098353433,
       "diagnostics": {
-        "surface_err_max": 2.220446049250313e-16,
-        "dipole_norm_err_max": 1.1102230246251565e-16,
-        "tilt_err_max": 3.885780586188048e-16,
-        "sep_violation": 0.0036714096859472856,
-        "outer_toroidal_order": 0.4442269758330554,
-        "inner_toroidal_order": 0.45249168322097444
+        "surface_err_max": 5.551115123125783e-16,
+        "dipole_norm_err_max": 2.220446049250313e-16,
+        "tilt_err_max": 3.3306690738754696e-16,
+        "sep_violation": 0.0006477027098353433,
+        "outer_toroidal_order": 0.39412647068258866,
+        "inner_toroidal_order": 0.4431655155137602
       }
     }
   }

@@ -2,6 +2,11 @@ import argparse
 import json
 import sys
 from pathlib import Path
+
+_SCRIPT_DIR = str(Path(__file__).resolve().parent)
+if _SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, _SCRIPT_DIR)
+
 import check
 
 
@@ -18,7 +23,9 @@ def main():
     spec_data = json.loads(Path(args.spec).read_text())
 
     instances = inst_data["instances"] if isinstance(inst_data, dict) and "instances" in inst_data else inst_data
-    sub_map = sub_data.get("solutions", sub_data.get("instances", sub_data))
+    sub_map = sub_data.get("solutions", sub_data.get("instances", sub_data)) if isinstance(sub_data, dict) else {}
+    if not isinstance(sub_map, dict):
+        sub_map = {}
 
     per_instance = {}
     valid_count = 0
@@ -28,7 +35,7 @@ def main():
         iid = inst["id"]
         sol = sub_map.get(iid)
         if sol is None:
-            per_instance[iid] = {"valid": False, "error": "missing_solution"}
+            per_instance[iid] = {"valid": False, "reason": "missing solution"}
             continue
         res = check.verify_instance(inst, sol)
         per_instance[iid] = res
@@ -44,8 +51,8 @@ def main():
         "total_valid_energy": total_energy,
         "instances": per_instance,
     }
-    Path(args.out).write_text(json.dumps(report, indent=2))
-    print(json.dumps(report, indent=2))
+    Path(args.out).write_text(json.dumps(report, indent=2, allow_nan=False))
+    print(json.dumps(report, indent=2, allow_nan=False))
     sys.exit(0 if report["all_valid"] else 1)
 
 
