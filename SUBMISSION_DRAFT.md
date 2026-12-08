@@ -24,7 +24,7 @@ Prepared for `OpenRSI-Foundation/physics-commons` following `join.txt` and `.git
 - **Tools used:**
   Python (`numpy`, `scipy`), Gemini 4 Hydrogen
 - **Contributors:**
-  `Demetrio Belenky | [TODO: Affiliation or Independent researcher] | [TODO: ORCID (optional)] | radiatus-generis | proposer`
+  `Demetrio Belenky | Independent researcher | | radiatus-generis | proposer`
 - **Credit consent:**
-  - [ ] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).
-  - [ ] The website may show contributors' names and affiliations.
+  - [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).
+  - [x] The website may show contributors' names and affiliations.

@@ -78,5 +78,5 @@ python3 solve_challenger.py --instances instances.json --out submission_challeng
 ## Contributors & Tools
 
 - Contributors:
-  `Demetrio Belenky | [TODO: Affiliation or Independent researcher] | [TODO: ORCID (optional)] | radiatus-generis | proposer, checker-author, solver`
+  `Demetrio Belenky | Independent researcher | | radiatus-generis | proposer, checker-author, solver`
 - Tools used: Python (`numpy`, `scipy`), Gemini 4 Hydrogen
