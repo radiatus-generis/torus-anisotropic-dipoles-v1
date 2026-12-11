@@ -7,82 +7,82 @@
     "instances": {
       "easy_n24_ar25_tilt0": {
         "valid": true,
-        "energy": -531.548180668785,
-        "min_dist": 0.1524604550181311,
-        "max_constraint_err": 6.661338147750939e-16,
+        "energy": -366.6940088442909,
+        "min_dist": 0.3443901829046353,
+        "max_constraint_err": 6.106226635438361e-16,
         "diagnostics": {
-          "surface_err_max": 6.661338147750939e-16,
+          "surface_err_max": 2.220446049250313e-16,
           "dipole_norm_err_max": 2.220446049250313e-16,
           "tilt_err_max": 6.106226635438361e-16,
           "sep_violation": 0.0,
-          "outer_toroidal_order": 0.4353839964388224,
-          "inner_toroidal_order": 0.37152243297491916
+          "outer_toroidal_order": 0.6369153042289769,
+          "inner_toroidal_order": 0.43349574534411334
         }
       },
       "med_n32_ar20_tilt0": {
         "valid": true,
-        "energy": -1176.1980064351942,
-        "min_dist": 0.12002529453953968,
+        "energy": -632.5387668955188,
+        "min_dist": 0.35102312175644096,
         "max_constraint_err": 2.220446049250313e-16,
         "diagnostics": {
           "surface_err_max": 2.220446049250313e-16,
           "dipole_norm_err_max": 2.220446049250313e-16,
-          "tilt_err_max": 2.220446049250313e-16,
+          "tilt_err_max": 1.3877787807814457e-16,
           "sep_violation": 0.0,
-          "outer_toroidal_order": 0.5971858700585485,
-          "inner_toroidal_order": 0.5565392120794498
+          "outer_toroidal_order": 0.6189133320357105,
+          "inner_toroidal_order": 0.8171610720315534
         }
       },
       "med_n48_ar18_tilt025": {
         "valid": true,
-        "energy": -3839.1471707681653,
-        "min_dist": 0.10006057494057022,
-        "max_constraint_err": 3.885780586188048e-16,
+        "energy": -752.6320257278893,
+        "min_dist": 0.3493832424371797,
+        "max_constraint_err": 4.440892098500626e-16,
         "diagnostics": {
           "surface_err_max": 2.220446049250313e-16,
           "dipole_norm_err_max": 2.220446049250313e-16,
-          "tilt_err_max": 3.885780586188048e-16,
+          "tilt_err_max": 4.440892098500626e-16,
           "sep_violation": 0.0,
-          "outer_toroidal_order": 0.4223380255963723,
-          "inner_toroidal_order": 0.4291614656588362
+          "outer_toroidal_order": 0.48889065841380275,
+          "inner_toroidal_order": 0.5908473881240354
         }
       },
       "hard_n64_ar15_tilt04": {
         "valid": true,
-        "energy": -5100.453412260604,
-        "min_dist": 0.08001795204636582,
-        "max_constraint_err": 5.551115123125783e-16,
+        "energy": -632.4733394093154,
+        "min_dist": 0.3533960000693643,
+        "max_constraint_err": 4.440892098500626e-16,
         "diagnostics": {
-          "surface_err_max": 5.551115123125783e-16,
+          "surface_err_max": 4.440892098500626e-16,
           "dipole_norm_err_max": 2.220446049250313e-16,
-          "tilt_err_max": 2.7755575615628914e-16,
+          "tilt_err_max": 2.220446049250313e-16,
           "sep_violation": 0.0,
-          "outer_toroidal_order": 0.4342593430006181,
-          "inner_toroidal_order": 0.4549267402247502
+          "outer_toroidal_order": 0.5226332039669271,
+          "inner_toroidal_order": 0.3932606092684817
         }
       }
     }
   },
   "solver_stats": {
     "easy_n24_ar25_tilt0": {
-      "best_penalized_obj": -543.2934439364811,
-      "median_seed_obj": -666.9868871319223,
-      "wall_time_sec": 20.3901
+      "best_penalized_obj": -366.6940088442909,
+      "median_seed_obj": -337.08517377574276,
+      "wall_time_sec": 54.9391
     },
     "med_n32_ar20_tilt0": {
-      "best_penalized_obj": -1183.1277909581024,
-      "median_seed_obj": 9025.485779087043,
-      "wall_time_sec": 18.6158
+      "best_penalized_obj": -632.5387668955188,
+      "median_seed_obj": -471.4252540796901,
+      "wall_time_sec": 65.4806
     },
     "med_n48_ar18_tilt025": {
-      "best_penalized_obj": -3838.991737237061,
-      "median_seed_obj": -2997.7787715893082,
-      "wall_time_sec": 53.8751
+      "best_penalized_obj": -752.6320257278893,
+      "median_seed_obj": -701.0880814541442,
+      "wall_time_sec": 101.9712
     },
     "hard_n64_ar15_tilt04": {
-      "best_penalized_obj": -5099.768061560303,
-      "median_seed_obj": -5083.693562303212,
-      "wall_time_sec": 157.3933
+      "best_penalized_obj": -632.4733394093154,
+      "median_seed_obj": -619.5486929181546,
+      "wall_time_sec": 149.5812
     }
   }
 }

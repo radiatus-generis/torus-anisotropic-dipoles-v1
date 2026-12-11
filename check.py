@@ -94,6 +94,10 @@ def verify_instance(inst: dict, sol: dict) -> dict:
     outer_mask = cos_p > 0
     inner_mask = cos_p < 0
     toroidal_sq = np.sum(dipoles * e_theta, axis=1) ** 2
+    e_poloidal = np.cross(normal, e_theta)
+    p_phi = float(np.mean(np.sum(dipoles * e_theta, axis=1)))
+    p_theta = float(np.mean(np.sum(dipoles * e_poloidal, axis=1)))
+    q_z = float(np.mean(dipoles[:, 2] ** 2))
 
     return {
         "valid": valid,
@@ -107,6 +111,9 @@ def verify_instance(inst: dict, sol: dict) -> dict:
             "sep_violation": sep_violation if math.isfinite(sep_violation) else None,
             "outer_toroidal_order": float(np.mean(toroidal_sq[outer_mask])) if np.any(outer_mask) else None,
             "inner_toroidal_order": float(np.mean(toroidal_sq[inner_mask])) if np.any(inner_mask) else None,
+            "P_phi": p_phi,
+            "P_theta": p_theta,
+            "Q_z": q_z,
         },
     }
 

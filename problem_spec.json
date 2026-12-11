@@ -2,19 +2,36 @@
   "problem_id": "torus-anisotropic-dipoles-v1",
   "title": "Anisotropic Dipolar Packing on a Torus",
   "objective": "minimize",
-  "default_tol": 1e-7,
-  "enforced_constraints": [
-    "surface_residual <= tol",
-    "dipole_unit_norm_error <= tol",
-    "normal_projection_error <= tol",
-    "pairwise_min_dist >= min_dist - tol"
+  "primary_instance": "hard_n64_ar15_tilt04",
+  "auxiliary_instances": [
+    "easy_n24_ar25_tilt0",
+    "med_n32_ar20_tilt0",
+    "med_n48_ar18_tilt025"
   ],
-  "grading": {
-    "primary_metric": "total_valid_energy",
-    "pass_criterion": "valid_count == total_count"
+  "default_tol": 1e-7,
+  "tolerances": {
+    "delta_surf": 1e-7,
+    "delta_norm": 1e-7,
+    "delta_tilt": 1e-7,
+    "delta_sep": 1e-7
   },
-  "milestones": {
-    "L1_baseline_feasible": "All instances satisfy geometric and separation tolerances (valid_count == total_count).",
-    "L2_strict_challenge": "All instances valid under strict min_dist=0.08 on hard_n64_ar15_tilt04 with lower total_valid_energy than baseline."
+  "enforced_constraints": [
+    "surface_residual <= delta_surf",
+    "dipole_unit_norm_error <= delta_norm",
+    "normal_projection_error <= delta_tilt",
+    "pairwise_min_dist >= min_dist - delta_sep"
+  ],
+  "primary_target": {
+    "instance_id": "hard_n64_ar15_tilt04",
+    "equatorial_arc_ceiling": 7034.021597989158,
+    "certified_lower_bound": -2056.321261545878,
+    "reference_upper_bound": -972.1775026348291,
+    "max_relative_gap": 1.15,
+    "min_Q_z": 0.1,
+    "required_invariants": ["P_phi", "P_theta", "Q_z"]
+  },
+  "grading": {
+    "primary_metric": "hard_n64_ar15_tilt04.energy",
+    "pass_criterion": "all_valid && target_passed"
   }
 }
