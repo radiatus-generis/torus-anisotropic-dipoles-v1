@@ -49,7 +49,7 @@ where $d_{ij} = \|\mathbf{r}_i - \mathbf{r}_j\|_2$ and $\hat{\mathbf{r}}_{ij} = 
 
 | Submission | Valid | `total_valid_energy` | `hard_n64_ar15_tilt04` `min_dist` | `hard_n64_ar15_tilt04` `max_constraint_err` |
 |---|---|---|---|---|
-| Baseline (`submission.json`) | `3/4` | `-5678.084521151901` | `0.07935229729016466` (fails `0.08`) | `0.0006477027098353433` |
+| Baseline (`submission.json`) | `4/4` | `-10647.346770132748` | `0.08001795204636582` | `5.551115123125783e-16` |
 | Challenger (`submission_challenger.json`) | `4/4` | `-24176.3243574905` | `0.08028722186824805` | `6.661338147750939e-16` |
 
 ## Reproduction Commands
@@ -72,8 +72,11 @@ python3 solve_challenger.py --instances instances.json --out submission_challeng
 
 ## Literature & Sources
 
-- [TODO: verified source — add peer-reviewed paper or preprint (URL, arXiv ID, or DOI) on dipolar / Thomson-like packing on toroidal surfaces or anisotropic dipolar crystals]
-- [TODO: verified source — add recent source stating the open problem / best known bound]
+- M. J. Bowick, D. R. Nelson, A. Travesset, *Curvature-induced defect unbinding in toroidal geometries*, Phys. Rev. E **69**, 041102 (2004). https://doi.org/10.1103/PhysRevE.69.041102
+- L. Giomi, M. J. Bowick, *Defective ground states of toroidal crystals*, Phys. Rev. E **78**, 010601(R) (2008). https://doi.org/10.1103/PhysRevE.78.010601
+- P. I. C. Teixeira, J. M. Tavares, M. M. Telo da Gama, *The effect of dipolar forces on the structure and thermodynamics of classical fluids*, J. Phys.: Condens. Matter **12**, R411 (2000). https://doi.org/10.1088/0953-8984/12/33/201
+- J. Rojo-González, L. N. Carenza, A. de la Cotte, L. A. Hoffmann, L. Giomi, A. Fernandez-Nieves, *Defect-populated configurations in nematic solid tori and cylinders*, Phys. Rev. Research **6**, L012065 (2024). https://doi.org/10.1103/PhysRevResearch.6.L012065
+- No published optimum exists for this constrained model; the reference values above are computational (heuristic multistart), not proven optima.
 
 ## Contributors & Tools
 

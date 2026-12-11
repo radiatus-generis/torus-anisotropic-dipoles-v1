@@ -1,6 +1,6 @@
 # `[New problem]` Draft: `torus-anisotropic-dipoles-v1`
 
-Prepared for `OpenRSI-Foundation/physics-commons` following `join.txt` and `.github/ISSUE_TEMPLATE/submit-problem.yml`. Complete all `[TODO: ...]` fields before posting publicly.
+Prepared for `OpenRSI-Foundation/physics-commons` following `join.txt` and `.github/ISSUE_TEMPLATE/submit-problem.yml`. The final issue text is maintained in the Physics Commons issue itself.
 
 - **Field:** Mathematical physics / Soft condensed matter (Packing & dipolar energy minimization on curved surfaces)
 - **Statement:**
@@ -12,19 +12,19 @@ Prepared for `OpenRSI-Foundation/physics-commons` following `join.txt` and `.git
   - `med_n48_ar18_tilt025`: $N=48$, $R/r=1.8$, $\eta=0.25$, $d_{\min}=0.10$, $\lambda_{\text{rep}}=10^{-4}$
   - `hard_n64_ar15_tilt04`: $N=64$, $R/r=1.5$, $\eta=0.40$, $d_{\min}=0.08$, $\lambda_{\text{rep}}=10^{-4}$
 - **Best known result:**
-  - Computational benchmark baseline (`solve_baseline.py` / `submission.json`): `3/4` valid (`total_valid_energy = -5678.084521151901`; fails `d_min = 0.08` on `hard_n64_ar15_tilt04` with `min_dist = 0.07935229729016466`).
+  - Computational benchmark baseline (`solve_baseline.py` / `submission.json`): `4/4` valid (`total_valid_energy = -10647.346770132748`; `hard_n64_ar15_tilt04` `min_dist = 0.08001795204636582`).
   - Computational challenger (`solve_challenger.py` / `submission_challenger.json`): `4/4` valid, `total_valid_energy = -24176.3243574905`, `min_dist = 0.08028722186824805`, `max_constraint_err = 6.661338147750939e-16` on `hard_n64_ar15_tilt04`.
-  - [TODO: verified source — add published best known analytical/numerical result with source and date]
+  - No published optimum exists for this constrained model.
 - **Why it matters:**
-  [TODO: verified source — 1–3 sentences with verified literature sources explaining significance for dipolar colloids / Thomson-type problems on non-spherical geometries]
+  Dipolar particles on curved surfaces combine long-range anisotropic interactions with curvature-induced frustration; see README references (Bowick–Nelson–Travesset 2004, Giomi–Bowick 2008, Teixeira et al. 2000, Rojo-González et al. 2024).
 - **How an answer can be checked:**
   Submit a JSON file mapping each instance ID in `instances.json` under `"solutions"` to `{"positions": N x 3, "dipoles": N x 3}` and run `python3 -I check.py instances.json <submission.json>` (or `grade.py`). `check.py` deterministically verifies all geometric, normal-projection, and separation constraints within `tol = 1e-7` and computes exact `energy`.
 - **Sources:**
-  - [TODO: verified source — list real URLs / arXiv IDs / DOIs opened and checked, including a recent source stating the problem is open]
+  - See the README literature list (all DOIs checked).
 - **Tools used:**
   Python (`numpy`, `scipy`), Gemini 4 Hydrogen
 - **Contributors:**
-  `Demetrio Belenky | Independent researcher | | radiatus-generis | proposer`
+  `Demetrio Belenky | Independent researcher | | radiatus-generis | proposer, checker-author, solver`
 - **Credit consent:**
   - [x] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).
   - [x] The website may show contributors' names and affiliations.

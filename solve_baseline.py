@@ -6,6 +6,9 @@ from scipy.optimize import minimize
 from check import verify_suite
 
 
+SAFETY_MARGIN = 1e-4
+
+
 def angles_to_state(z: np.ndarray, N: int, R: float, r: float, eta: float):
     angles = z.reshape(N, 3)
     theta, phi, psi = angles[:, 0], angles[:, 1], angles[:, 2]
@@ -66,6 +69,7 @@ def solve_instance(inst: dict, seeds: int, hops: int, maxiter: int, base_seed: i
     eta = float(inst.get("eta", 0.0))
     min_dist = float(inst.get("min_dist", 0.0))
     lambda_rep = float(inst.get("lambda_rep", 0.0))
+    min_eff = min_dist + SAFETY_MARGIN if min_dist > 0.0 else min_dist  # penalise against a slightly stricter target
 
     t0 = time.perf_counter()
     best_feas, best_z_feas = float("inf"), None
@@ -93,7 +97,7 @@ def solve_instance(inst: dict, seeds: int, hops: int, maxiter: int, base_seed: i
             res_sw = minimize(
                 repulsion_only_obj,
                 z_init,
-                args=(N, R, r, eta, min_dist),
+                args=(N, R, r, eta, min_eff),
                 method="L-BFGS-B",
                 options={"maxiter": 140, "ftol": 1e-10, "gtol": 1e-7},
             )
@@ -101,7 +105,7 @@ def solve_instance(inst: dict, seeds: int, hops: int, maxiter: int, base_seed: i
         res = minimize(
             penalized_objective,
             z_init,
-            args=(N, R, r, eta, min_dist, lambda_rep),
+            args=(N, R, r, eta, min_eff, lambda_rep),
             method="L-BFGS-B",
             options={"maxiter": maxiter, "ftol": 1e-12, "gtol": 1e-8},
         )
@@ -117,7 +121,7 @@ def solve_instance(inst: dict, seeds: int, hops: int, maxiter: int, base_seed: i
             res_w = minimize(
                 repulsion_only_obj,
                 z_pert,
-                args=(N, R, r, eta, min_dist),
+                args=(N, R, r, eta, min_eff),
                 method="L-BFGS-B",
                 options={"maxiter": 120, "ftol": 1e-10, "gtol": 1e-7},
             )
@@ -125,7 +129,7 @@ def solve_instance(inst: dict, seeds: int, hops: int, maxiter: int, base_seed: i
         res_h = minimize(
             penalized_objective,
             z_pert,
-            args=(N, R, r, eta, min_dist, lambda_rep),
+            args=(N, R, r, eta, min_eff, lambda_rep),
             method="L-BFGS-B",
             options={"maxiter": maxiter, "ftol": 1e-12, "gtol": 1e-8},
         )
