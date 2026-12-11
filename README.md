@@ -78,8 +78,14 @@ python3 solve_challenger.py --instances instances.json --out submission_challeng
 - J. Rojo-González, L. N. Carenza, A. de la Cotte, L. A. Hoffmann, L. Giomi, A. Fernandez-Nieves, *Defect-populated configurations in nematic solid tori and cylinders*, Phys. Rev. Research **6**, L012065 (2024). https://doi.org/10.1103/PhysRevResearch.6.L012065
 - No published optimum exists for this constrained model; the reference values above are computational (heuristic multistart), not proven optima.
 
+## AI Workflow & Provenance
+
+- **Human design & problem formulation:** The benchmark specification (`problem_spec.json`, `instances.json`), physical constraints, and deterministic verifier/grader design (`check.py`, `grade.py`) were designed by Demetrio Belenky (`radiatus-generis`).
+- **AI-assisted scaffolding & verification:** Solver scaffolding (`solve_baseline.py`, `solve_challenger.py`), baseline separation-margin repair (`SAFETY_MARGIN = 1e-4`), literature DOI verification, and Physics Commons proposal preparation were carried out with AI assistance (`agy` / Gemini 4 Hydrogen, Python `numpy`/`scipy`).
+- **Trajectory record:** No autonomous `agy` session log exists on disk for the initial 2026-12-06/2026-12-08 authoring commits (`be935af`, `326b86e`, `8f6ddcb`). The 2026-12-11 verification, baseline fix, and Physics Commons submission workflow is documented in [trajectory/redacted_trajectory.md](trajectory/redacted_trajectory.md) and [trajectory/redacted_trajectory.jsonl](trajectory/redacted_trajectory.jsonl).
+
 ## Contributors & Tools
 
 - Contributors:
-  `Demetrio Belenky | Independent researcher | | radiatus-generis | proposer, checker-author, solver`
-- Tools used: Python (`numpy`, `scipy`), Gemini 4 Hydrogen
+  `Demetrio Belenky | Independent researcher | radiatus-generis | solver`
+- Tools used: Python (`numpy`, `scipy`), `agy` / Gemini 4 Hydrogen
