@@ -24,8 +24,11 @@
   "primary_target": {
     "instance_id": "hard_n64_ar15_tilt04",
     "equatorial_arc_ceiling": 7034.021597989158,
-    "certified_lower_bound": -2056.321261545878,
+    "certified_lower_bound": -2056.2935470611433,
+    "certified_lower_bound_strict": -2056.29272488006,
     "reference_upper_bound": -972.1775026348291,
+    "polished_challenger_energy": -993.4908320563121,
+    "certified_energy_target": -1000.0,
     "max_relative_gap": 1.15,
     "min_Q_z": 0.1,
     "required_invariants": ["P_phi", "P_theta", "Q_z"]

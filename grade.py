@@ -8,7 +8,7 @@ if _SCRIPT_DIR not in sys.path:
     sys.path.insert(0, _SCRIPT_DIR)
 
 import check
-from scripts.certify_lower_bound import certify_ewald_lower_bound
+from certify_bounds import certify_instance_bounds
 from scripts.equatorial_arc_bound import solve_equatorial_bound
 
 
@@ -51,9 +51,11 @@ def main():
     target_res = per_instance.get(target_id, {})
 
     eq_info = solve_equatorial_bound(target_inst)
-    lb_info = certify_ewald_lower_bound(target_inst)
+    lb_info = certify_instance_bounds(target_inst)
     e_eq = float(eq_info["E_eq_checker"])
-    u_lower = float(lb_info["U_lower"])
+    u_lower = float(lb_info["feasible_set_F_delta"]["U_lower_cert"])
+    u_lower_strict = float(lb_info["strict_continuum"]["U_lower_cert"])
+    u_target_next = target_cfg.get("certified_energy_target")
     eps_gap = float(target_cfg.get("max_relative_gap", 1.15))
     min_qz = float(target_cfg.get("min_Q_z", 0.1))
 
@@ -83,6 +85,8 @@ def main():
             "target_valid": target_valid,
             "U_upper": u_upper,
             "U_lower": u_lower,
+            "U_lower_strict": u_lower_strict,
+            "certified_energy_target": u_target_next,
             "equatorial_arc_ceiling": e_eq,
             "relative_gap": rel_gap,
             "max_relative_gap": eps_gap,
